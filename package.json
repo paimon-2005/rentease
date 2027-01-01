@@ -1,0 +1,16 @@
+{
+  "name": "rentease",
+  "version": "1.0.0",
+  "private": true,
+  "description": "RentEase full-stack rental platform (single service deploy)",
+  "scripts": {
+    "build": "npm --prefix server install && npm --prefix client install && npm --prefix client run build",
+    "start": "node server/src/index.js",
+    "seed": "node server/src/seed.js",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

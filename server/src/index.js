@@ -3,12 +3,13 @@ import app from './app.js';
 import { connectDB } from './config/db.js';
 
 const PORT = Number(process.env.PORT) || 5000;
+const HOST = process.env.HOST || '0.0.0.0';
 
 async function start() {
   try {
     await connectDB();
-    const server = app.listen(PORT, '127.0.0.1', () => {
-      console.log(`RentEase API running at http://127.0.0.1:${PORT}`);
+    const server = app.listen(PORT, HOST, () => {
+      console.log(`RentEase API running at http://${HOST}:${PORT}`);
     });
 
     const shutdown = async (signal) => {
