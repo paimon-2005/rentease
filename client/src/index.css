@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(circle at 8% 0%, rgba(255, 203, 176, 0.22), transparent 28rem),
+      radial-gradient(circle at 96% 18%, rgba(249, 213, 220, 0.28), transparent 30rem);
+    background-attachment: fixed;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-ink;
+  }
+
+  ::selection {
+    background: #ffcbb0;
+    color: #3d2c2a;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  input[type='date']::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.65;
+  }
+
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    margin: 0;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-coral px-6 py-3 text-sm font-semibold text-white shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:bg-coral-dark hover:shadow-lift focus:outline-none focus-visible:ring-2 focus-visible:ring-coral/40 focus-visible:ring-offset-2 focus-visible:ring-offset-cream disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 disabled:hover:shadow-card;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-coral/25 bg-white px-6 py-3 text-sm font-semibold text-coral transition-all duration-300 hover:-translate-y-0.5 hover:border-coral/50 hover:bg-[#FFF4EF] focus:outline-none focus-visible:ring-2 focus-visible:ring-coral/30 focus-visible:ring-offset-2 focus-visible:ring-offset-cream disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium text-ink-soft transition-colors hover:bg-white hover:text-coral focus:outline-none focus-visible:ring-2 focus-visible:ring-coral/30;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-red-50 px-5 py-2.5 text-sm font-semibold text-red-700 transition-colors hover:bg-red-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-300 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-sm {
+    @apply px-4 py-2 text-xs;
+  }
+
+  .card {
+    @apply rounded-3xl border border-white/80 bg-white shadow-soft;
+  }
+
+  .card-soft {
+    @apply rounded-3xl border border-[#F5E6DB] bg-white/70 shadow-card backdrop-blur-sm;
+  }
+
+  .input {
+    @apply w-full rounded-2xl border border-[#EBDAD0] bg-white px-4 py-3 text-sm text-ink placeholder:text-ink-light/70 transition-all duration-200 focus:border-coral/60 focus:outline-none focus:ring-4 focus:ring-coral/10 disabled:cursor-not-allowed disabled:bg-sand/50;
+  }
+
+  .label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-[0.12em] text-ink-soft;
+  }
+
+  .chip {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full border border-[#EBDAD0] bg-white px-4 py-2 text-xs font-medium text-ink-soft transition-all duration-200 hover:border-coral/40 hover:text-coral focus:outline-none focus-visible:ring-2 focus-visible:ring-coral/30;
+  }
+
+  .chip-active {
+    @apply border-coral bg-coral text-white shadow-card hover:border-coral hover:text-white;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-coral;
+  }
+
+  .section-title {
+    @apply font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl;
+  }
+
+  .skeleton {
+    @apply animate-pulse rounded-2xl bg-[#F3E4DB];
+  }
+
+  .table-wrap {
+    @apply overflow-x-auto rounded-3xl border border-white/80 bg-white shadow-soft;
+  }
+
+  .table-base {
+    @apply w-full min-w-[720px] text-left text-sm;
+  }
+
+  .table-base thead {
+    @apply bg-[#FFF4EE] text-[11px] uppercase tracking-[0.12em] text-ink-soft;
+  }
+
+  .table-base th {
+    @apply whitespace-nowrap px-4 py-4 font-semibold;
+  }
+
+  .table-base td {
+    @apply border-t border-[#F6E9E1] px-4 py-4 align-middle;
+  }
+
+  .table-base tbody tr {
+    @apply transition-colors hover:bg-[#FFFAF6];
+  }
+
+  .link {
+    @apply font-medium text-coral underline-offset-4 transition-colors hover:text-coral-dark hover:underline;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
